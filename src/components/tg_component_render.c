@@ -27,7 +27,7 @@ tg_component_render_t* tg_component_render_create(tg_render_mode_t mode, int wid
 static void tg_component_render_start(tg_component_t* self, tg_entity_t* entity){
 }
 
-static void tg_component_render_update(tg_component_t* self, tg_entity_t* entity, float dt){
+static void tg_component_render_update(tg_app_t* app, tg_component_t* self, tg_entity_t* entity, float dt){
     // Update render state here
 }
 
@@ -36,7 +36,7 @@ static void tg_component_render_render(tg_renderer_t* renderer, tg_component_t* 
     // Render the entity based on the render mode
     if (render->mode == TG_RENDER_MODE_RECT) {
         tg_renderer_set_draw_color(renderer, render->rect.r, render->rect.g, render->rect.b, render->rect.a);
-        tg_rect_t rect = { entity->transform.position.x, entity->transform.position.y, render->width, render->height };
+        tg_rect_t rect = { entity->transform->position.x, entity->transform->position.y, render->width, render->height };
         tg_renderer_fill_rect(renderer, &rect);
     } else if (render->mode == TG_RENDER_MODE_TEXTURE) {
         // Render a texture using render->width and render->height

@@ -1,26 +1,26 @@
 #include "tinygame/tg_math.h"
 
-vector2_t Vector2Add(vector2_t a, vector2_t b){
-    vector2_t result;
+tg_vector2_t tg_vector2_add(tg_vector2_t a, tg_vector2_t b){
+    tg_vector2_t result;
     result.x = a.x + b.x;
     result.y = a.y + b.y;
     return result;
 };
 
-vector2_t Vector2Subtract(vector2_t a, vector2_t b){
-    vector2_t result;
+tg_vector2_t tg_vector2_subtract(tg_vector2_t a, tg_vector2_t b){
+    tg_vector2_t result;
     result.x = a.x - b.x;
     result.y = a.y - b.y;
     return result;
 };
 
-vector2_t Vector2Scale(vector2_t v, float s){
-    vector2_t result;
+tg_vector2_t tg_vector2_scale(tg_vector2_t v, float s){
+    tg_vector2_t result;
     result.x = v.x * s;
     result.y = v.y * s;
     return result;
 };
 
-float Vector2Dot(vector2_t a, vector2_t b){
-
+float tg_vector2_dot(tg_vector2_t a, tg_vector2_t b){
+    return a.x * b.x + a.y * b.y;
 };

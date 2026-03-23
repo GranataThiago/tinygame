@@ -9,13 +9,13 @@
 
 typedef struct tg_transform_t {
     tg_component_t base;
-    vector2_t position;
-    vector2_t scale;
+    tg_vector2_t position;
+    tg_vector2_t scale;
     float rotation;
 } tg_transform_t;
 
 typedef struct tg_entity_t {
-    tg_transform_t transform;
+    tg_transform_t* transform;
     tg_component_t* components[TG_MAX_COMPONENTS];
     size_t component_count;
     uint8_t is_active;

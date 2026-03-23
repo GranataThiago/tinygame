@@ -43,9 +43,10 @@ tg_entity_t* tg_app_create_entity(tg_app_t* app) {
     if (entity == NULL) {
         return NULL;
     }
-    entity->transform.position = (vector2_t){0, 0};
-    entity->transform.scale = (vector2_t){1, 1};
-    entity->transform.rotation = 0;
+    entity->transform = malloc(sizeof(tg_transform_t));
+    entity->transform->position = (tg_vector2_t){0, 0};
+    entity->transform->scale = (tg_vector2_t){1, 1};
+    entity->transform->rotation = 0;
     entity->component_count = 0;
     entity->is_active = 1;
     if(!tg_app_add_entity(app, entity)) {
@@ -72,9 +73,17 @@ int tg_app_add_entity(tg_app_t* app, tg_entity_t* entity) {
 
 void tg_app_run(tg_app_t* app) {
     while(app->is_running) {
+        tg_input_begin_frame(&app->input);
         tg_app_update(app, 1.0f / 60.0f);
         tg_app_render(app);
         tg_app_handle_events(app);
+    }
+}
+
+void tg_input_begin_frame(tg_input_t* input) {
+    for (int i = 0; i < TG_MAX_KEYS; i++) {
+        input->keys_pressed[i] = 0;
+        input->keys_released[i] = 0;
     }
 }
 
@@ -85,7 +94,7 @@ void tg_app_update(tg_app_t* app, float dt) {
             for(size_t j = 0; j < entity->component_count; j++) {
                 tg_component_t* component = entity->components[j];
                 if(component->is_active && component->update) {
-                    component->update(component, entity, dt);
+                    component->update(app, component, entity, dt);
                 }
             }
         }
@@ -117,9 +126,24 @@ void tg_app_handle_events(tg_app_t* app) {
             case TG_EVENT_QUIT:
                 app->is_running = 0;
                 break;
-            case TG_EVENT_KEYDOWN :
+            case TG_EVENT_KEYDOWN:
+                int key = (unsigned char)event.key.keycode;
+                if (key >= 0 && key < TG_MAX_KEYS) {
+                    if (!app->input.keys_down[key]) {
+                        app->input.keys_pressed[key] = 1;
+                    }
+                    app->input.keys_down[key] = 1;
+                }
                 if(event.key.keycode == '\x1B') {
                     app->is_running = 0;
+                }
+                break;
+            case TG_EVENT_KEYUP:
+                key = (unsigned char)event.key.keycode;
+
+                if (key >= 0 && key < TG_MAX_KEYS) {
+                    app->input.keys_down[key] = 0;
+                    app->input.keys_released[key] = 1;
                 }
                 break;
             default:

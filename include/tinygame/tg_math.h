@@ -1,11 +1,11 @@
 #pragma once
 
-typedef struct Vector2{
+typedef struct tg_vector2_t{
     float x;
     float y;
-} vector2_t;
+} tg_vector2_t;
 
-vector2_t Vector2Add(vector2_t a, vector2_t b);
-vector2_t Vector2Subtract(vector2_t a, vector2_t b);
-vector2_t Vector2Scale(vector2_t v, float s);
-float Vector2Dot(vector2_t a, vector2_t b);
+tg_vector2_t tg_vector2_add(tg_vector2_t a, tg_vector2_t b);
+tg_vector2_t tg_vector2_subtract(tg_vector2_t a, tg_vector2_t b);
+tg_vector2_t tg_vector2_scale(tg_vector2_t v, float s);
+float tg_vector2_dot(tg_vector2_t a, tg_vector2_t b);

@@ -3,7 +3,7 @@
 
 typedef struct tg_renderer_t tg_renderer_t;
 
-typedef struct Rect{
+typedef struct tg_rect_t {
     int x, y, w, h;
 } tg_rect_t;
 
