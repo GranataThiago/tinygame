@@ -50,13 +50,19 @@ if (!app) {
     return 1;
 }
 
-tg_entity_t* ball = tg_app_create_entity(app);
-ball->transform->position = (tg_vector2_t){SCREEN_WIDTH / 2 - 8, SCREEN_HEIGHT / 2 - 8};
-tg_entity_add_component(ball, (tg_component_t*)ball_render);
-tg_entity_add_component(ball, (tg_component_t*)ball_collider);
-tg_entity_add_component(ball, (tg_component_t*)ball_component);
+tg_component_render_t* paddle_player_render = tg_component_render_create(TG_RENDER_MODE_RECT, 64, 96);
+tg_component_box_collider_t* paddle_player_collider = tg_component_box_collider_create(64, 96, 0);
+pong_controller_t* paddle_player_controller = pong_controller_create('w', 's', 3);
+
+tg_entity_t* paddle_player = tg_app_create_entity(app);
+paddle_player->transform->position = (tg_vector2_t){BORDERS_OFFSET, SCREEN_HEIGHT / 2 - 48};
+tg_entity_add_component(paddle_player, (tg_component_t*)paddle_player_controller);
+tg_entity_add_component(paddle_player, (tg_component_t*)paddle_player_render);
+tg_entity_add_component(paddle_player, (tg_component_t*)paddle_player_collider);
 
 tg_log("TinyGame initialized!\n");
 tg_app_run(app);
 tg_app_cleanup(app);
 ```
+
+A more detailed example can be found in `games\sandbox`
