@@ -17,6 +17,7 @@ typedef struct tg_transform_t {
 typedef struct tg_entity_t {
     tg_transform_t* transform;
     tg_component_t* components[TG_MAX_COMPONENTS];
+    tg_component_t* component_map[TG_MAX_COMPONENT_TYPES];
     size_t component_count;
     uint8_t is_active;
 } tg_entity_t;

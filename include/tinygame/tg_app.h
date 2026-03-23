@@ -21,6 +21,7 @@ int tg_app_add_entity(tg_app_t* app, tg_entity_t* entity);
 void tg_app_run(tg_app_t* app);
 void tg_input_begin_frame(tg_input_t* input);
 void tg_app_update(tg_app_t* app, float dt);
+void tg_app_physics_update(tg_app_t* app, float dt);
 void tg_app_render(tg_app_t* app);
 void tg_app_handle_events(tg_app_t* app);
 void tg_app_cleanup(tg_app_t* app);

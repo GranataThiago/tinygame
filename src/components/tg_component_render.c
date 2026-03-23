@@ -43,7 +43,7 @@ static void tg_component_render_render(tg_renderer_t* renderer, tg_component_t* 
     }
 }
 
-static void tg_component_render_handle_event(tg_component_t* self, tg_entity_t* entity, void* event){
+static void tg_component_render_handle_event(tg_component_t* self, tg_entity_t* entity, tg_event_t* event){
     // Handle events related to the render here
 }
 

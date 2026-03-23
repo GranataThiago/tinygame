@@ -1,6 +1,8 @@
 #include "tinygame/tg_app.h"
 #include "tinygame/tg_event.h"
 #include "tinygame/tg_logger.h"
+#include "tinygame/components/tg_component_box_collider.h"
+#include "tinygame/tg_collision.h"
 
 tg_app_t* tg_app_init(const char* title, int width, int height) {
     tg_app_t* app = malloc(sizeof(tg_app_t));
@@ -49,6 +51,13 @@ tg_entity_t* tg_app_create_entity(tg_app_t* app) {
     entity->transform->rotation = 0;
     entity->component_count = 0;
     entity->is_active = 1;
+    for (size_t i = 0; i < TG_MAX_COMPONENTS; i++) {
+        entity->components[i] = NULL;
+    }
+
+    for (size_t i = 0; i < TG_MAX_COMPONENT_TYPES; i++) {
+        entity->component_map[i] = NULL;
+    }
     if(!tg_app_add_entity(app, entity)) {
         free(entity);
         return NULL;
@@ -74,9 +83,10 @@ int tg_app_add_entity(tg_app_t* app, tg_entity_t* entity) {
 void tg_app_run(tg_app_t* app) {
     while(app->is_running) {
         tg_input_begin_frame(&app->input);
-        tg_app_update(app, 1.0f / 60.0f);
-        tg_app_render(app);
         tg_app_handle_events(app);
+        tg_app_update(app, 1.0f / 60.0f);
+        tg_app_physics_update(app, 1.0f / 60.0f);
+        tg_app_render(app);
     }
 }
 
@@ -95,6 +105,62 @@ void tg_app_update(tg_app_t* app, float dt) {
                 tg_component_t* component = entity->components[j];
                 if(component->is_active && component->update) {
                     component->update(app, component, entity, dt);
+                }
+            }
+        }
+    }
+}
+
+void tg_app_physics_update(tg_app_t* app, float dt) {
+    (void)dt;
+
+    if (!app) {
+        return;
+    }
+
+    for (size_t i = 0; i < app->entity_count; i++) {
+        tg_entity_t* entity = app->entities[i];
+        if (!entity || !entity->is_active) {
+            continue;
+        }
+
+        tg_component_box_collider_t* colliderA =
+            (tg_component_box_collider_t*)tg_entity_get_component(entity, TG_COMPONENT_BOX_COLLIDER);
+
+        if (!colliderA || !colliderA->base.is_active) {
+            continue;
+        }
+
+        for (size_t k = i + 1; k < app->entity_count; k++) {
+            tg_entity_t* other_entity = app->entities[k];
+            if (!other_entity || !other_entity->is_active) {
+                continue;
+            }
+
+            tg_component_box_collider_t* colliderB =
+                (tg_component_box_collider_t*)tg_entity_get_component(other_entity, TG_COMPONENT_BOX_COLLIDER);
+
+            if (!colliderB || !colliderB->base.is_active) {
+                continue;
+            }
+
+            if (tg_aabb_check(
+                entity->transform->position,
+                colliderA->width,
+                colliderA->height,
+                other_entity->transform->position,
+                colliderB->width,
+                colliderB->height
+            )) {
+                tg_log("Collision detected between entities at positions (%.2f, %.2f) and (%.2f, %.2f)\n",
+                    entity->transform->position.x, entity->transform->position.y,
+                    other_entity->transform->position.x, other_entity->transform->position.y);
+                if (colliderA->on_collision) {
+                    colliderA->on_collision(app, entity, other_entity);
+                }
+
+                if (colliderB->on_collision) {
+                    colliderB->on_collision(app, other_entity, entity);
                 }
             }
         }
