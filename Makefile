@@ -11,6 +11,7 @@ GAME_SRC = $(shell find games/$(GAME) -name "*.c")
 
 
 build:
+	@echo "Building game: $(GAME)"
 	@mkdir -p build
 	$(CC) $(CFLAGS) \
 	$(GAME_SRC)  \
