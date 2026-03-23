@@ -65,4 +65,4 @@ tg_app_run(app);
 tg_app_cleanup(app);
 ```
 
-A more detailed example can be found in `games\sandbox`
+A more complete example can be found in `games/sandbox`.
