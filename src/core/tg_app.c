@@ -1,5 +1,4 @@
 #include "tinygame/tg_app.h"
-#include "tinygame/tg_platform.h"
 #include "tinygame/tg_event.h"
 #include "tinygame/tg_logger.h"
 
@@ -21,7 +20,7 @@ tg_app_t* tg_app_init(){
         return NULL;
     }
 
-    if(tg_platform_create_renderer(app->platform, app->platform) < 0) {
+    if(tg_platform_create_renderer(app->platform) < 0) {
         tg_platform_cleanup(app->platform);
         free(app);
         return NULL;
@@ -94,17 +93,21 @@ void tg_app_update(tg_app_t* app, float dt) {
 }
 
 void tg_app_render(tg_app_t* app) {
+    tg_renderer_t* renderer = app->platform->renderer;
+    tg_renderer_set_draw_color(renderer, 0, 0, 0, 255);
+    tg_renderer_clear(renderer);
     for(size_t i = 0; i < app->entity_count; i++) {
         tg_entity_t* entity = app->entities[i];
         if(entity->is_active) {
             for(size_t j = 0; j < entity->component_count; j++) {
                 tg_component_t* component = entity->components[j];
                 if(component->is_active && component->render) {
-                    component->render(component, entity);
+                    component->render(renderer, component, entity);
                 }
             }
         }
     }
+    tg_renderer_present(renderer);
 }
 
 void tg_app_handle_events(tg_app_t* app) {

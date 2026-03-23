@@ -13,6 +13,7 @@ int main(int argc, char* argv[]) {
 
     tg_component_render_t* ball_render = tg_component_render_create(TG_RENDER_MODE_RECT, 64, 64);
     tg_entity_t* ball = tg_app_create_entity(app);
+    ball->transform.position = (vector2_t){368, 268};
     tg_entity_add_component(ball, (tg_component_t*)ball_render);
 
     tg_component_render_t* paddle_player_render = tg_component_render_create(TG_RENDER_MODE_RECT, 64, 64);

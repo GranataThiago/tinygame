@@ -3,12 +3,6 @@
 #include "tinygame/tg_platform.h"
 #include "assert.h"
 
-struct tg_platform_t{
-    tg_window_t* window;
-    tg_renderer_t* renderer;
-    uint8_t is_initialized;
-};
-
 struct tg_renderer_t {
     SDL_Renderer* handle;
 };
@@ -40,7 +34,7 @@ tg_platform_t* tg_platform_init() {
 int tg_platform_create_window(tg_platform_t* platform, const char* window_title, const int SCREEN_WIDTH, const int SCREEN_HEIGHT){
     assert(platform != NULL);
     assert(platform->is_initialized);   
-    
+
     tg_window_t* window = malloc(sizeof(tg_window_t));
     if(window == NULL) {
         return -1;
@@ -60,7 +54,7 @@ int tg_platform_create_window(tg_platform_t* platform, const char* window_title,
     return 0;
 }
 
-int tg_platform_renderer_create(tg_platform_t* platform) {
+int tg_platform_create_renderer(tg_platform_t* platform) {
     assert(platform != NULL);
     assert(platform->is_initialized);
     assert(platform->window != NULL);
