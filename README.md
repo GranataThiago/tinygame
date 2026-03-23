@@ -10,6 +10,13 @@ It provides utilities for:
 
 This project was built as part of the [boot.dev](https://www.boot.dev/courses/build-personal-project-1) curriculum, with a target scope of 20–40 hours. As a result, some design decisions intentionally favor simplicity over flexibility.
 
+## Quick-start
+
+```bash
+make build GAME=${YOUR_GAME}
+make run GAME=${YOUR_GAME}
+```
+
 ## Design Constraints
 
 To keep the implementation simple:
