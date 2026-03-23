@@ -1,18 +1,62 @@
-**tinygame** is an abstraction over SDL to make creating games in C easier. Provides a set of utilities to handle windows, game loop, entities and memory.
+**tinygame** is an abstraction over SDL to make creating games in C easier. 
 
-This is a project created for [boot.dev](https://www.boot.dev/courses/build-personal-project-1), so a few things were considerably simplified to fit into the 20-40 hours suggested mark. 
-For example:
-Entities will always have a transform.
-Entities will have at most 32 components.
+It provides utilities for:
+- [X] window creation
+- [X] game loop management
+- [X] entity and component management
+- [X] input handling
+- [X] basic collision detection
+- [] memory helpers
 
-# Architecture Overview
+This project was built as part of the [boot.dev](https://www.boot.dev/courses/build-personal-project-1) curriculum, with a target scope of 20–40 hours. As a result, some design decisions intentionally favor simplicity over flexibility.
 
-``include/tinygame/`` contains the public API of the library. 
+## Design Constraints
 
-``src/core/`` it's the library runtime. Here we can found app initialization, game loop, windows, inputs, events, etc.
+To keep the implementation simple:
 
-``src/assets/`` loading and managing assets.
+- Every entity has a transform
+- Entities can have up to 32 components
+- The engine uses a simple AABB-based collision system
 
-``src/world/`` things that exist in the world or help entities exist in the world.
+## Architecture Overview
 
-`src/utils/` a generic set of utils, logger, math, strings, etc.
+- `include/tinygame/` → public API of the library  
+- `src/core/` → runtime systems (app initialization, game loop, window, input, events)  
+- `src/assets/` → asset loading and management  
+- `src/world/` → entity-related systems and world logic  
+- `src/utils/` → generic utilities (logger, math, strings, etc.)
+
+## Missing Features / Roadmap
+
+Some features are intentionally left out or simplified and could be improved in the future:
+
+- More robust event system
+- Improved asset management
+- Texture-based sprite rendering
+- GUI system
+- Audio support
+- Memory utilities (pools, arenas, etc.)
+- Improved collision system:
+  - Currently only AABB detection is implemented
+  - No built-in collision response
+  - No collision metadata (normals, penetration, etc.)
+
+## Example
+
+```c
+tg_app_t* app = tg_app_init(WINDOW_TITLE, SCREEN_WIDTH, SCREEN_HEIGHT);
+if (!app) {
+    tg_log("Failed to initialize application\n");
+    return 1;
+}
+
+tg_entity_t* ball = tg_app_create_entity(app);
+ball->transform->position = (tg_vector2_t){SCREEN_WIDTH / 2 - 8, SCREEN_HEIGHT / 2 - 8};
+tg_entity_add_component(ball, (tg_component_t*)ball_render);
+tg_entity_add_component(ball, (tg_component_t*)ball_collider);
+tg_entity_add_component(ball, (tg_component_t*)ball_component);
+
+tg_log("TinyGame initialized!\n");
+tg_app_run(app);
+tg_app_cleanup(app);
+```

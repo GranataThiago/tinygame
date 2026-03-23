@@ -4,6 +4,7 @@
 #include "tinygame/tg_entity.h"
 #include "tinygame/tg_app.h"
 #include "tinygame/tg_logger.h"
+#include "tinygame/components/tg_component_render.h"
 
 pong_controller_t* pong_controller_create(int up_key, int down_key, float speed) {
     pong_controller_t* controller = malloc(sizeof(pong_controller_t));
@@ -38,4 +39,13 @@ static void pong_controller_update(tg_app_t* app, tg_component_t* self, tg_entit
         transform->position.y += controller->speed * dt;
     }
 
+    tg_component_render_t* render = (tg_component_render_t*)tg_entity_get_component(entity, TG_COMPONENT_RENDER);
+
+    if (entity->transform->position.y > 580 - render->height) {
+        entity->transform->position.y = 580 - render->height;
+    }
+
+    if (entity->transform->position.y < 10) {
+        entity->transform->position.y = 10;
+    }
 }

@@ -24,3 +24,11 @@ tg_vector2_t tg_vector2_scale(tg_vector2_t v, float s){
 float tg_vector2_dot(tg_vector2_t a, tg_vector2_t b){
     return a.x * b.x + a.y * b.y;
 };
+
+int tg_rand_range(int min, int max){
+    return min + rand() % (max - min + 1);
+};
+
+float tg_rand_rangef(float min, float max){
+    return min + ((float)rand() / (float)RAND_MAX) * (max - min);
+};

@@ -44,7 +44,7 @@ static void pong_ball_on_collision(tg_app_t* app, tg_entity_t* self, tg_entity_t
         self->transform->position = (tg_vector2_t){SCREEN_WIDTH / 2.0f - self_w / 2.0f, SCREEN_HEIGHT / 2.0f - self_h / 2.0f};
 
         ball->vx = (ball->vx < 0.0f) ? 3.0f : -3.0f;
-        ball->vy = 2.0f;
+        ball->vy = tg_rand_rangef(-2.0f, 2.0f);
         return;
     }
 

@@ -5,6 +5,7 @@
 #include "tinygame/tg_collision.h"
 
 tg_app_t* tg_app_init(const char* title, int width, int height) {
+    srand(time(NULL));
     tg_app_t* app = malloc(sizeof(tg_app_t));
     if(app == NULL) {
         return NULL;
@@ -155,6 +156,7 @@ void tg_app_physics_update(tg_app_t* app, float dt) {
                 tg_log("Collision detected between entities at positions (%.2f, %.2f) and (%.2f, %.2f)\n",
                     entity->transform->position.x, entity->transform->position.y,
                     other_entity->transform->position.x, other_entity->transform->position.y);
+                tg_resolve_aabb(entity, colliderA, other_entity, colliderB);
                 if (colliderA->on_collision) {
                     colliderA->on_collision(app, entity, other_entity);
                 }

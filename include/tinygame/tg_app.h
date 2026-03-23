@@ -5,6 +5,7 @@
 #include "tg_platform.h"
 #include "tg_entity.h"
 #include "tg_input.h"
+#include <time.h>
 
 typedef struct tg_app_t {
     tg_platform_t* platform;
