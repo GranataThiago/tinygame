@@ -2,7 +2,7 @@
 #include "tinygame/tg_event.h"
 #include "tinygame/tg_logger.h"
 
-tg_app_t* tg_app_init(){
+tg_app_t* tg_app_init(const char* title, int width, int height) {
     tg_app_t* app = malloc(sizeof(tg_app_t));
     if(app == NULL) {
         return NULL;
@@ -14,7 +14,7 @@ tg_app_t* tg_app_init(){
         return NULL;
     }
 
-    if(tg_platform_create_window(app->platform, "TinyGame", 800, 600) < 0) {
+    if(tg_platform_create_window(app->platform, title, width, height) < 0) {
         tg_platform_cleanup(app->platform);
         free(app);
         return NULL;

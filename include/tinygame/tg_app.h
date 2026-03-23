@@ -15,7 +15,7 @@ typedef struct tg_app_t {
     uint8_t is_running;
 } tg_app_t;
 
-tg_app_t* tg_app_init();
+tg_app_t* tg_app_init(const char* title, int width, int height);
 tg_entity_t* tg_app_create_entity(tg_app_t* app);
 int tg_app_add_entity(tg_app_t* app, tg_entity_t* entity);
 void tg_app_run(tg_app_t* app);

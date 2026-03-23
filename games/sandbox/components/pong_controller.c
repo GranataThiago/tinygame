@@ -31,12 +31,10 @@ static void pong_controller_update(tg_app_t* app, tg_component_t* self, tg_entit
     tg_transform_t* transform = entity->transform;
     
     if (tg_input_is_key_down(&app->input, controller->up_key)) {
-        tg_log("Up key is down!\n");
         transform->position.y -= controller->speed * dt;
     }
     
     if (tg_input_is_key_down(&app->input, controller->down_key)) {
-        tg_log("Down key is down!\n");
         transform->position.y += controller->speed * dt;
     }
 
