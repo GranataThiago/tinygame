@@ -1,0 +1,1 @@
+#include "tinygame/tg_assets.h"

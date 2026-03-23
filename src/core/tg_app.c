@@ -1,0 +1,131 @@
+#include "tinygame/tg_app.h"
+#include "tinygame/tg_platform.h"
+#include "tinygame/tg_event.h"
+#include "tinygame/tg_logger.h"
+
+tg_app_t* tg_app_init(){
+    tg_app_t* app = malloc(sizeof(tg_app_t));
+    if(app == NULL) {
+        return NULL;
+    }
+
+    app->platform = tg_platform_init();
+    if(app->platform == NULL) {
+        free(app);
+        return NULL;
+    }
+
+    if(tg_platform_create_window(app->platform, "TinyGame", 800, 600) < 0) {
+        tg_platform_cleanup(app->platform);
+        free(app);
+        return NULL;
+    }
+
+    if(tg_platform_create_renderer(app->platform, app->platform) < 0) {
+        tg_platform_cleanup(app->platform);
+        free(app);
+        return NULL;
+    }
+
+    app->entity_capacity = 8;
+    app->entities = calloc(app->entity_capacity, sizeof(tg_entity_t*)); 
+    if(app->entities == NULL) {
+        tg_platform_cleanup(app->platform);
+        free(app);
+        return NULL;
+    }
+
+    app->is_running = 1;
+    return app;
+}
+
+tg_entity_t* tg_app_create_entity(tg_app_t* app) {
+    tg_entity_t* entity = calloc(1, sizeof(tg_entity_t));
+    if (entity == NULL) {
+        return NULL;
+    }
+    entity->transform.position = (vector2_t){0, 0};
+    entity->transform.scale = (vector2_t){1, 1};
+    entity->transform.rotation = 0;
+    entity->component_count = 0;
+    entity->is_active = 1;
+    if(!tg_app_add_entity(app, entity)) {
+        free(entity);
+        return NULL;
+    }
+    tg_log("Entity created! Total entities: %zu\n", app->entity_count);
+    return entity;
+}
+
+int tg_app_add_entity(tg_app_t* app, tg_entity_t* entity) {
+    if(app->entity_count >= app->entity_capacity) {
+        size_t new_capacity = app->entity_capacity == 0 ? 8 : app->entity_capacity * 2;
+        tg_entity_t** new_entities = realloc(app->entities, new_capacity * sizeof(tg_entity_t*));
+        if (new_entities == NULL) {
+            return 0;
+        }
+        app->entities = new_entities;
+        app->entity_capacity = new_capacity;
+    }
+    app->entities[app->entity_count++] = entity;
+    return 1;
+}
+
+void tg_app_run(tg_app_t* app) {
+    while(app->is_running) {
+        tg_app_update(app, 1.0f / 60.0f);
+        tg_app_render(app);
+        tg_app_handle_events(app);
+    }
+}
+
+void tg_app_update(tg_app_t* app, float dt) {
+    for(size_t i = 0; i < app->entity_count; i++) {
+        tg_entity_t* entity = app->entities[i];
+        if(entity->is_active) {
+            for(size_t j = 0; j < entity->component_count; j++) {
+                tg_component_t* component = entity->components[j];
+                if(component->is_active && component->update) {
+                    component->update(component, entity, dt);
+                }
+            }
+        }
+    }
+}
+
+void tg_app_render(tg_app_t* app) {
+    for(size_t i = 0; i < app->entity_count; i++) {
+        tg_entity_t* entity = app->entities[i];
+        if(entity->is_active) {
+            for(size_t j = 0; j < entity->component_count; j++) {
+                tg_component_t* component = entity->components[j];
+                if(component->is_active && component->render) {
+                    component->render(component, entity);
+                }
+            }
+        }
+    }
+}
+
+void tg_app_handle_events(tg_app_t* app) {
+    tg_event_t event;
+    while(tg_platform_poll_events(app->platform, &event)) {
+        switch(event.type) {
+            case TG_EVENT_QUIT:
+                app->is_running = 0;
+                break;
+            case TG_EVENT_KEYDOWN :
+                if(event.key.keycode == '\x1B') {
+                    app->is_running = 0;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+void tg_app_cleanup(tg_app_t* app) {
+    tg_platform_cleanup(app->platform);
+    free(app);
+}

@@ -1,0 +1,41 @@
+#include "tinygame/components/tg_component_render.h"
+
+tg_component_render_t* tg_component_render_create(tg_render_mode_t mode, int width, int height){
+    tg_component_render_t* render = malloc(sizeof(tg_component_render_t));
+    render->base.type = TG_COMPONENT_RENDER;
+    render->base.start = tg_component_render_start;
+    render->base.update = tg_component_render_update;
+    render->base.render = tg_component_render_render;
+    render->base.handle_event = tg_component_render_handle_event;
+    render->base.destroy = tg_component_render_destroy;
+    render->base.is_active = 1;
+    render->mode = mode;
+    render->width = width;
+    render->height = height;
+    return render;
+}
+
+static void tg_component_render_start(tg_component_t* self, tg_entity_t* entity){
+}
+
+static void tg_component_render_update(tg_component_t* self, tg_entity_t* entity, float dt){
+    // Update render state here
+}
+
+static void tg_component_render_render(tg_component_t* self, tg_entity_t* entity){
+    tg_component_render_t* render = (tg_component_render_t*)self;
+    // Render the entity based on the render mode
+    if (render->mode == TG_RENDER_MODE_RECT) {
+        // Render a rectangle using render->width, render->height, and render->rect color
+    } else if (render->mode == TG_RENDER_MODE_TEXTURE) {
+        // Render a texture using render->width and render->height
+    }
+}
+
+static void tg_component_render_handle_event(tg_component_t* self, tg_entity_t* entity, void* event){
+    // Handle events related to the render here
+}
+
+static void tg_component_render_destroy(tg_component_t* self, tg_entity_t* entity){
+    free(self);
+}
